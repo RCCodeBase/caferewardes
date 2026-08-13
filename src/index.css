@@ -11,10 +11,10 @@
 }
 
 .bg-gradient {
-  background: linear-gradient(-45deg, #ffffff, #e7dcfd, #e4def6, #ffffff);
+  background: linear-gradient(-45deg, #ffffff, #d4cae9, #e4def6, #ffffff);
   background-size: 400% 400%;
   animation: gradient 15s ease infinite;
-  min-height: 90vh;
+  min-height: 80;
 }
 
 @keyframes gradient {
