@@ -3,9 +3,9 @@ import Navbar from "./Navbar";
 
 const Layout = () => {
   return (
-    <div>
+    <div className="h-screen flex flex-col ">
       <Navbar />
-      <div>
+      <div className="flex-1 bg-gradient overflow-hidden">
         <Outlet />
       </div>
     </div>
