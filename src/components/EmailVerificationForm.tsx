@@ -1,7 +1,23 @@
 import React from "react";
 import InputField from "./InputField";
 
-const EmailVerificationForm: React.FC = () => {
+export interface UserFormValues {
+  name: string;
+  email: string;
+  phoneNumber: string;
+}
+
+interface EmailVerificationFormProps {
+  values: UserFormValues;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
+}
+
+const EmailVerificationForm: React.FC<EmailVerificationFormProps> = ({
+  values,
+  onChange,
+  disabled,
+}) => {
   return (
     <div className="max-w-md mx-auto bg-white rounded-2xl shadow-lg p-8 space-y-6">
       <div className="text-center">
@@ -12,9 +28,32 @@ const EmailVerificationForm: React.FC = () => {
       </div>
 
       <div className="space-y-4">
-        <InputField label="Name" />
-        <InputField label="Email" type="email" />
-        <InputField label="Phone Number" type="tel" />
+        <InputField
+          label="Name"
+          name="name"
+          value={values.name}
+          onChange={onChange}
+          disabled={disabled}
+          required
+        />
+        <InputField
+          label="Email"
+          type="email"
+          name="email"
+          value={values.email}
+          onChange={onChange}
+          disabled={disabled}
+          required
+        />
+        <InputField
+          label="Phone Number"
+          type="tel"
+          name="phoneNumber"
+          value={values.phoneNumber}
+          onChange={onChange}
+          disabled={disabled}
+          required
+        />
       </div>
     </div>
   );

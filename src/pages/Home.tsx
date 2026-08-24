@@ -1,9 +1,12 @@
+import { useNavigate } from "react-router-dom";
 import { MdVerifiedUser } from "react-icons/md";
 import logo from "../assets/logo.png";
 import { IoTrophy, IoCheckboxSharp } from "react-icons/io5";
 import { FaArrowRight } from "react-icons/fa";
 
 const Home = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="flex flex-col justify-around items-center h-full py-5">
       <div className="flex flex-col justify-center items-center">
@@ -41,7 +44,11 @@ const Home = () => {
         </div>
       </div>
       <div>
-        <button className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold text-lg rounded-xl bg-linear-to-r from-[#6B38D4] to-[#FD56A7] shadow-lg hover:opacity-90 transition hover:cursor-pointer">
+        <button
+          type="button"
+          onClick={() => navigate("/verificationdetails")}
+          className="flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold text-lg rounded-xl bg-linear-to-r from-[#6B38D4] to-[#FD56A7] shadow-lg hover:opacity-90 transition hover:cursor-pointer"
+        >
           Get Started <FaArrowRight />
         </button>
       </div>
