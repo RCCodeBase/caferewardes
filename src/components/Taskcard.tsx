@@ -27,14 +27,14 @@ const TaskCard: React.FC<TaskCardProps> = ({
             }`
       }`}
     >
-           <h3 className="font-semibold text-gray-800">{title}</h3>
-  
-      
+      <div className="flex items-center gap-3">
+        {icon}
+        <h3 className="font-semibold text-gray-800">{title}</h3>
+      </div>
 
       {/* Right Section */}
       {actionText && (
-        < div className="flex flex-col gap-2">
-      
+        <div className="flex flex-col gap-2">
         <button
           type="button"
           onClick={() => {
