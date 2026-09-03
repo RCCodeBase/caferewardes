@@ -3,8 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import ProgressBar from "../components/ProgressBar";
 
+import { setAccessToken, setScreenshotsVerified } from "../lib/session";
+
 const API_URL = import.meta.env.VITE_API_URL;
-const ACCESS_TOKEN_KEY = "accessToken";
 
 interface CodeLocationState {
   email?: string;
@@ -101,7 +102,8 @@ const CodeVerification = () => {
       }
 
       const data = (await response.json()) as VerifyOtpResponse;
-      localStorage.setItem(ACCESS_TOKEN_KEY, data.accessToken);
+      setAccessToken(data.accessToken);
+      setScreenshotsVerified(false);
       navigate("/tasks");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");

@@ -4,6 +4,7 @@ interface TaskCardProps {
   icon: React.ReactNode;
   title: string;
   actionText?: string;
+  actionUrl?: string;
   verified?: boolean;
   embedded?: boolean;
 }
@@ -12,6 +13,7 @@ const TaskCard: React.FC<TaskCardProps> = ({
   icon,
   title,
   actionText,
+  actionUrl,
   verified = false,
   embedded = false,
 }) => {
@@ -34,6 +36,11 @@ const TaskCard: React.FC<TaskCardProps> = ({
         < div className="flex flex-col gap-2">
       
         <button
+          type="button"
+          onClick={() => {
+            if (!actionUrl) return;
+            window.open(actionUrl, "_blank", "noopener,noreferrer");
+          }}
           className={`px-4 py-1 rounded-lg font-semibold text-xl border text-[#6B38D4] border-[#6B38D4] hover:bg-[#6B38D4] hover:text-white transition`}
         >
           {actionText}

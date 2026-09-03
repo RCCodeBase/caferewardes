@@ -1,6 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 
-interface Segment {
+export interface Segment {
   label: string;
   color: string;
   win: boolean;
